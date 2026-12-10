@@ -1,4 +1,4 @@
-import { useState, FormEvent } from "react";
+import { useEffect, useState, FormEvent } from "react";
 import {
   BarChart3,
   TrendingUp,
@@ -249,18 +249,26 @@ function Workflows() {
   );
 }
 
-function Nav() {
+// Section links are written "/#id" so they work from every page, not only home.
+export function Nav({ cta = { href: "/#contact", label: "Request a Demo" } }: { cta?: { href: string; label: string } }) {
   return (
     <nav
       className="fixed top-0 left-0 right-0 z-50 backdrop-blur border-b transition-colors duration-200"
       style={{ background: "var(--color-nav-bg)", borderColor: "var(--color-section-div)" }}
     >
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#" className="shrink-0" aria-label="RSTR IQ home">
+        <a href="/#" className="shrink-0" aria-label="RSTR IQ home">
           {/* Trimmed copy of rstr-iq-logo.png: the original has ~30% empty space on the right */}
           <img src="/rstr-iq-logo-trim.png" alt="RSTR IQ" className="h-12 sm:h-16 w-auto" style={{ filter: "brightness(0) saturate(100%) invert(4%) sepia(98%) saturate(1167%) hue-rotate(207deg)" }} />
         </a>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 sm:gap-5">
+          <a
+            href="/performance-monitoring"
+            className="hidden sm:block text-sm hover:text-gold-dark transition-colors duration-200"
+            style={{ color: "var(--color-text-muted)" }}
+          >
+            Performance Monitoring
+          </a>
           <a
             href={APP_URL}
             target="_blank"
@@ -271,10 +279,10 @@ function Nav() {
             Access the App <ExternalLink size={13} className="opacity-70" />
           </a>
           <a
-            href="#contact"
+            href={cta.href}
             className="text-sm font-medium bg-navy text-white px-4 py-2 rounded hover:bg-navy-light transition-colors duration-200 whitespace-nowrap"
           >
-            Request a Demo
+            {cta.label}
           </a>
         </div>
       </div>
@@ -738,7 +746,7 @@ function ContactSection() {
   );
 }
 
-function Footer() {
+export function Footer() {
   const link = "text-white/70 hover:text-gold transition-colors duration-200";
   return (
     <footer className="bg-navy border-t border-gold/20">
@@ -749,9 +757,10 @@ function Footer() {
             <p className="hidden lg:block text-sm text-white/60 pl-5 border-l border-white/15">Roster Intelligence for College Athletics</p>
           </div>
           <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium tracking-wide">
-            <a href="#platform" className={link}>Platform</a>
-            <a href="#how-it-works" className={link}>How It Works</a>
-            <a href="#contact" className={link}>Contact</a>
+            <a href="/#platform" className={link}>Platform</a>
+            <a href="/#how-it-works" className={link}>How It Works</a>
+            <a href="/performance-monitoring" className={link}>Performance Monitoring</a>
+            <a href="/#contact" className={link}>Contact</a>
             <a href={APP_URL} target="_blank" rel="noopener noreferrer" className={`${link} inline-flex items-center gap-1`}>
               Access the App <ExternalLink size={12} />
             </a>
@@ -774,6 +783,13 @@ function Footer() {
 
 // ─── App ────────────────────────────────────────────────────────────────────
 export default function App() {
+  // Arriving from another page at "/#contact": the browser looks for the
+  // section before React has drawn it, so finish the jump here.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
   return (
     <div className="min-h-screen font-body theme-bg">
       <Nav />
