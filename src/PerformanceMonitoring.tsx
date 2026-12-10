@@ -117,7 +117,7 @@ const FAQ = [
   },
   {
     q: "Is a wearable required?",
-    a: "No, but it gives the best view of sleep, calorie expenditure, workload, and recovery. We support Polar Loop, WHOOP, Oura Ring, and Garmin.",
+    a: "No, but it gives the best view of sleep, calorie expenditure, workload, and recovery. We integrate with Polar Loop, WHOOP, Oura Ring, and Garmin.",
   },
   {
     q: "How long is a membership?",
