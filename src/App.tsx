@@ -438,7 +438,7 @@ function HowItWorks() {
           {HOW_IT_WORKS.map((item, i) => (
             <div key={item.step} className="relative">
               <div className="flex items-center gap-4 mb-5">
-                <span className="font-heading text-6xl font-bold leading-none" style={{ color: "rgba(212,175,55,0.2)" }}>
+                <span className="font-heading text-6xl font-bold leading-none" style={{ color: "rgba(160,136,32,0.55)" }}>
                   {item.step}
                 </span>
                 {i < HOW_IT_WORKS.length - 1 && (
