@@ -66,7 +66,7 @@ export default function InvestorPreview() {
     >
       <div className="w-full max-w-2xl">
         <div className="flex justify-center mb-8">
-          <img src="/rstr-iq-logo.png" alt="RSTR IQ" className="h-10 w-auto" />
+          <img src="/logo/front-office-dark.svg" alt="RSTR IQ, The Front Office for College Athletics" className="h-auto w-full max-w-[340px]" />
         </div>
 
         {!unlocked ? (

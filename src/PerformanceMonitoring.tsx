@@ -137,9 +137,9 @@ const FAQ = [
 const sub = { color: "var(--color-text-sub)" };
 const muted = { color: "var(--color-text-muted)" };
 const primaryButton =
-  "inline-flex items-center justify-center gap-2 border-2 border-navy bg-navy text-white font-heading font-semibold text-xl px-8 py-4 rounded hover:bg-navy-light hover:border-navy-light transition-colors duration-200 tracking-wide";
+  "inline-flex items-center justify-center gap-2 border-2 border-action bg-action text-action-text font-heading font-semibold text-xl px-8 py-4 rounded hover:bg-action-hover hover:border-action-hover transition-colors duration-200 tracking-wide";
 const secondaryButton =
-  "inline-flex items-center justify-center gap-2 border-2 border-navy/20 text-navy font-heading font-semibold text-xl px-8 py-4 rounded hover:border-gold-dark hover:text-gold-dark transition-colors duration-200 tracking-wide";
+  "inline-flex items-center justify-center gap-2 border-2 border-action-border text-link font-heading font-semibold text-xl px-8 py-4 rounded hover:border-gold-hover hover:text-gold-hover transition-colors duration-200 tracking-wide";
 
 function Check({ children }: { children: React.ReactNode }) {
   return (
@@ -175,7 +175,7 @@ export default function PerformanceMonitoring() {
             </div>
             <p className="mt-8 text-base" style={muted}>
               Already a member?{" "}
-              <a href={LOGIN_URL} className="text-navy underline underline-offset-2 hover:text-gold-dark transition-colors duration-200">
+              <a href={LOGIN_URL} className="text-link underline underline-offset-2 hover:text-gold-hover transition-colors duration-200">
                 Log in
               </a>
             </p>
@@ -192,7 +192,7 @@ export default function PerformanceMonitoring() {
               {SYSTEM.map((part) => (
                 <div key={part.title} className="card-border rounded-lg p-8">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded flex items-center justify-center" style={{ background: "rgba(160,136,32,0.1)" }}>
+                    <div className="w-10 h-10 rounded flex items-center justify-center" style={{ background: "var(--color-gold-tint)" }}>
                       <part.icon size={20} style={{ color: "var(--color-gold)" }} />
                     </div>
                     <h3 className="font-heading text-2xl font-semibold">{part.title}</h3>
@@ -253,7 +253,7 @@ export default function PerformanceMonitoring() {
               {TEAM.map((person) => (
                 <div key={person.name} className="flex items-start gap-5">
                   <div className="w-14 h-14 rounded-full bg-gold/15 flex items-center justify-center shrink-0">
-                    <span className="font-heading text-navy font-bold text-lg">{person.initials}</span>
+                    <span className="font-heading text-link font-bold text-lg">{person.initials}</span>
                   </div>
                   <div>
                     <h3 className="font-heading text-2xl font-semibold">{person.name}</h3>
@@ -298,13 +298,13 @@ export default function PerformanceMonitoring() {
                 <ul className="space-y-3 text-base mb-8">
                   <li className="flex items-center gap-3">
                     <Mail size={18} className="shrink-0" style={{ color: "var(--color-gold)" }} />
-                    <a href={CONSULTATION_EMAIL} className="text-navy underline underline-offset-2 hover:text-gold-dark transition-colors duration-200">
+                    <a href={CONSULTATION_EMAIL} className="text-link underline underline-offset-2 hover:text-gold-hover transition-colors duration-200">
                       {WILL.email}
                     </a>
                   </li>
                   <li className="flex items-center gap-3">
                     <Phone size={18} className="shrink-0" style={{ color: "var(--color-gold)" }} />
-                    <a href={`tel:+1${WILL.phone.replace(/\D/g, "")}`} className="text-navy underline underline-offset-2 hover:text-gold-dark transition-colors duration-200">
+                    <a href={`tel:+1${WILL.phone.replace(/\D/g, "")}`} className="text-link underline underline-offset-2 hover:text-gold-hover transition-colors duration-200">
                       {WILL.phone}
                     </a>
                   </li>

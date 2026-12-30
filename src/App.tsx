@@ -208,7 +208,7 @@ function Workflows() {
                 key={g.key}
                 onClick={() => setActive(i)}
                 className={`font-heading text-base sm:text-lg font-semibold uppercase tracking-[0.15em] px-5 sm:px-8 py-2.5 rounded-full transition-colors duration-200 ${
-                  i === active ? "bg-navy text-white" : "text-slate-500 hover:text-gold-dark"
+                  i === active ? "bg-action text-action-text" : "text-[color:var(--color-text-muted)] hover:text-gold-hover"
                 }`}
               >
                 {g.label}
@@ -225,7 +225,7 @@ function Workflows() {
           {group.items.map((item) => (
             <div key={item.title} className="card-border rounded-lg p-8 text-left">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded flex items-center justify-center" style={{ background: "rgba(160,136,32,0.1)" }}>
+                <div className="w-10 h-10 rounded flex items-center justify-center" style={{ background: "var(--color-gold-tint)" }}>
                   <item.icon size={20} style={{ color: "var(--color-gold)" }} />
                 </div>
                 <h3 className="font-heading text-2xl font-semibold">{item.title}</h3>
@@ -258,13 +258,17 @@ export function Nav({ cta = { href: "/#contact", label: "Request a Demo" } }: { 
     >
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         <a href="/#" className="shrink-0" aria-label="RSTR IQ home">
-          {/* Trimmed copy of rstr-iq-logo.png: the original has ~30% empty space on the right */}
-          <img src="/rstr-iq-logo-trim.png" alt="RSTR IQ" className="h-12 sm:h-16 w-auto" style={{ filter: "brightness(0) saturate(100%) invert(4%) sepia(98%) saturate(1167%) hue-rotate(207deg)" }} />
+          <picture>
+            <source media="(min-width: 1024px) and (prefers-color-scheme: dark)" srcSet="/logo/front-office-dark.svg" />
+            <source media="(min-width: 1024px)" srcSet="/logo/front-office-light.svg" />
+            <source media="(prefers-color-scheme: dark)" srcSet="/logo/wordmark-dark.svg" />
+            <img src="/logo/wordmark-light.svg" alt="RSTR IQ, The Front Office for College Athletics" className="h-10 lg:h-12 w-auto" />
+          </picture>
         </a>
         <div className="flex items-center gap-3 sm:gap-5">
           <a
             href="/performance-monitoring"
-            className="hidden sm:block text-sm hover:text-gold-dark transition-colors duration-200"
+            className="hidden sm:block text-sm hover:text-gold-hover transition-colors duration-200"
             style={{ color: "var(--color-text-muted)" }}
           >
             Performance Monitoring
@@ -273,14 +277,14 @@ export function Nav({ cta = { href: "/#contact", label: "Request a Demo" } }: { 
             href={APP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:flex text-sm hover:text-gold-dark transition-colors duration-200 items-center gap-1"
+            className="hidden sm:flex text-sm hover:text-gold-hover transition-colors duration-200 items-center gap-1"
             style={{ color: "var(--color-text-muted)" }}
           >
             Access the App <ExternalLink size={13} className="opacity-70" />
           </a>
           <a
             href={cta.href}
-            className="text-sm font-medium bg-navy text-white px-4 py-2 rounded hover:bg-navy-light transition-colors duration-200 whitespace-nowrap"
+            className="text-sm font-medium bg-action text-action-text px-4 py-2 rounded hover:bg-action-hover transition-colors duration-200 whitespace-nowrap"
           >
             {cta.label}
           </a>
@@ -290,14 +294,15 @@ export function Nav({ cta = { href: "/#contact", label: "Request a Demo" } }: { 
   );
 }
 
+// darkLogo: for marks whose own colors disappear on navy. The others read on both.
 // Square marks get more height than wide wordmarks so they read at equal weight.
 const CONFERENCES = [
   { name: "SEC", logo: "/conferences/sec.svg", height: "h-14" },
-  { name: "The Summit League", logo: "/conferences/summit.svg", height: "h-12" },
-  { name: "Big Ten", logo: "/conferences/big-ten.svg", height: "h-9" },
+  { name: "The Summit League", logo: "/conferences/summit.svg", darkLogo: "/conferences/summit-dark.svg", height: "h-12" },
+  { name: "Big Ten", logo: "/conferences/big-ten.svg", darkLogo: "/conferences/big-ten-dark.svg", height: "h-9" },
   { name: "American Athletic Conference", logo: "/conferences/american.svg", height: "h-14" },
-  { name: "ACC", logo: "/conferences/acc.svg", height: "h-8" },
-  { name: "Pac-12", logo: "/conferences/pac-12.svg", height: "h-14" },
+  { name: "ACC", logo: "/conferences/acc.svg", darkLogo: "/conferences/acc-dark.svg", height: "h-8" },
+  { name: "Pac-12", logo: "/conferences/pac-12.svg", darkLogo: "/conferences/pac-12-dark.svg", height: "h-14" },
 ];
 
 function Hero() {
@@ -311,7 +316,7 @@ function Hero() {
           backgroundSize: "60px 60px",
         }}
       />
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-3xl pointer-events-none" style={{ background: "rgba(160,136,32,0.06)" }} />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-3xl pointer-events-none" style={{ background: "var(--color-hero-glow)" }} />
 
       <div className="relative max-w-7xl mx-auto px-6 py-24 text-center">
         <h1 className="font-heading text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-10" style={{ color: "var(--color-text)" }}>
@@ -340,13 +345,10 @@ function Hero() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-8 sm:gap-x-16">
             {CONFERENCES.map((c) => (
-              <img
-                key={c.name}
-                src={c.logo}
-                alt={c.name}
-                title={c.name}
-                className={`${c.height} w-auto`}
-              />
+              <picture key={c.name}>
+                {c.darkLogo && <source media="(prefers-color-scheme: dark)" srcSet={c.darkLogo} />}
+                <img src={c.logo} alt={c.name} title={c.name} className={`${c.height} w-auto`} />
+              </picture>
             ))}
           </div>
         </div>
@@ -354,7 +356,7 @@ function Hero() {
         <div className="mt-14 flex flex-col sm:flex-row gap-4 justify-center">
           <a
             href="#contact"
-            className="inline-flex items-center justify-center gap-2 bg-navy text-white font-heading font-semibold text-xl px-10 py-5 rounded hover:bg-navy-light transition-colors duration-200 tracking-wide"
+            className="inline-flex items-center justify-center gap-2 bg-action text-action-text font-heading font-semibold text-xl px-10 py-5 rounded hover:bg-action-hover transition-colors duration-200 tracking-wide"
           >
             Request a Demo <ArrowRight size={20} />
           </a>
@@ -362,7 +364,7 @@ function Hero() {
             href={APP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 border-2 border-navy/20 text-navy font-heading font-semibold text-xl px-10 py-5 rounded hover:border-gold-dark hover:text-gold-dark transition-colors duration-200 tracking-wide"
+            className="inline-flex items-center justify-center gap-2 border-2 border-action-border text-link font-heading font-semibold text-xl px-10 py-5 rounded hover:border-gold-hover hover:text-gold-hover transition-colors duration-200 tracking-wide"
           >
             Access the App <ExternalLink size={18} />
           </a>
@@ -463,7 +465,7 @@ function WhatYouGet() {
             </p>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 text-navy font-heading font-semibold text-lg tracking-wide hover:gap-3 hover:text-gold-dark transition-all duration-200"
+              className="inline-flex items-center gap-2 text-link font-heading font-semibold text-lg tracking-wide hover:gap-3 hover:text-gold-hover transition-all duration-200"
             >
               Get access for your program <ChevronRight size={18} />
             </a>
@@ -636,8 +638,8 @@ function ContactSection() {
                             onClick={() => toggleInterest(item.title)}
                             className={`relative flex items-center justify-center text-center text-sm leading-tight px-3 sm:px-2 sm:whitespace-nowrap py-2.5 min-h-[44px] rounded border transition-colors duration-200 ${
                               selected
-                                ? "bg-navy text-white border-navy"
-                                : "border-navy/20 text-navy hover:border-gold-dark hover:text-gold-dark"
+                                ? "bg-action text-action-text border-action"
+                                : "border-action-border text-link hover:border-gold-hover hover:text-gold-hover"
                             }`}
                           >
                                                         {item.title}
@@ -666,7 +668,7 @@ function ContactSection() {
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="w-full bg-navy text-white font-heading font-semibold text-lg py-4 rounded disabled:opacity-60 hover:bg-navy-light transition-colors duration-200 tracking-wide flex items-center justify-center gap-2"
+                    className="w-full bg-action text-action-text font-heading font-semibold text-lg py-4 rounded disabled:opacity-60 hover:bg-action-hover transition-colors duration-200 tracking-wide flex items-center justify-center gap-2"
                   >
                     {status === "sending" ? (
                       "Sending..."
@@ -689,7 +691,7 @@ function ContactSection() {
                 {[CONTACT.peyton, CONTACT.trevor].map((c) => (
                   <div key={c.email} className="flex items-center gap-4">
                     <div className="w-11 h-11 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0">
-                      <span className="font-heading text-navy font-bold text-sm">
+                      <span className="font-heading text-link font-bold text-sm">
                         {c.name.split(" ").map((n) => n[0]).join("")}
                       </span>
                     </div>
@@ -697,7 +699,7 @@ function ContactSection() {
                       <div className="font-semibold text-base" style={{ color: "var(--color-text)" }}>{c.name}</div>
                       <a
                         href={`mailto:${c.email}`}
-                        className="text-base text-navy hover:text-gold-dark transition-colors duration-200 flex items-center gap-1.5 mt-0.5"
+                        className="text-base text-link hover:text-gold-hover transition-colors duration-200 flex items-center gap-1.5 mt-0.5"
                       >
                         <Mail size={13} />
                         {c.email}
@@ -734,7 +736,7 @@ function ContactSection() {
                 href={APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-navy hover:text-gold-dark transition-colors duration-200 inline-flex items-center gap-1 underline underline-offset-2"
+                className="text-link hover:text-gold-hover transition-colors duration-200 inline-flex items-center gap-1 underline underline-offset-2"
               >
                 Log into RSTR IQ <ExternalLink size={11} />
               </a>
@@ -752,10 +754,7 @@ export function Footer() {
     <footer className="bg-navy border-t border-gold/20">
       <div className="max-w-7xl mx-auto px-6 py-8">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div className="flex items-center gap-5">
-            <img src="/rstr-iq-logo-trim.png" alt="RSTR IQ" className="h-12 w-auto" />
-            <p className="hidden lg:block text-sm text-white/60 pl-5 border-l border-white/15">Roster Intelligence for College Athletics</p>
-          </div>
+          <img src="/logo/front-office-dark.svg" alt="RSTR IQ, The Front Office for College Athletics" className="h-auto w-full max-w-[320px]" />
           <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium tracking-wide">
             <a href="/#platform" className={link}>Platform</a>
             <a href="/#how-it-works" className={link}>How It Works</a>
