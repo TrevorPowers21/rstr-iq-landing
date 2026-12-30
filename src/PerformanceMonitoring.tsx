@@ -1,5 +1,5 @@
 import { ArrowRight, CheckCircle2, Dumbbell, HeartPulse, Mail, MapPin, MessageCircle, Phone, Salad } from "lucide-react";
-import { Footer, Nav } from "./App";
+import { Footer, Nav, TAP } from "./App";
 
 // ─── Config ─────────────────────────────────────────────────────────────────
 // Prices live on the sign-up page only. Don't repeat them here: two copies is
@@ -175,7 +175,7 @@ export default function PerformanceMonitoring() {
             </div>
             <p className="mt-8 text-base" style={muted}>
               Already a member?{" "}
-              <a href={LOGIN_URL} className="text-link underline underline-offset-2 hover:text-gold-hover transition-colors duration-200">
+              <a href={LOGIN_URL} className={`${TAP} text-link underline underline-offset-2 hover:text-gold-hover transition-colors duration-200`}>
                 Log in
               </a>
             </p>
@@ -295,16 +295,16 @@ export default function PerformanceMonitoring() {
                 <p className="text-base leading-relaxed mb-6" style={sub}>
                   Sign up online, or email Will a few details to set up a call first. The email opens with the questions filled in.
                 </p>
-                <ul className="space-y-3 text-base mb-8">
+                <ul className="sm:space-y-3 text-base mb-8">
                   <li className="flex items-center gap-3">
                     <Mail size={18} className="shrink-0" style={{ color: "var(--color-gold)" }} />
-                    <a href={CONSULTATION_EMAIL} className="text-link underline underline-offset-2 hover:text-gold-hover transition-colors duration-200">
+                    <a href={CONSULTATION_EMAIL} className={`${TAP} text-link underline underline-offset-2 hover:text-gold-hover transition-colors duration-200`}>
                       {WILL.email}
                     </a>
                   </li>
                   <li className="flex items-center gap-3">
                     <Phone size={18} className="shrink-0" style={{ color: "var(--color-gold)" }} />
-                    <a href={`tel:+1${WILL.phone.replace(/\D/g, "")}`} className="text-link underline underline-offset-2 hover:text-gold-hover transition-colors duration-200">
+                    <a href={`tel:+1${WILL.phone.replace(/\D/g, "")}`} className={`${TAP} text-link underline underline-offset-2 hover:text-gold-hover transition-colors duration-200`}>
                       {WILL.phone}
                     </a>
                   </li>
