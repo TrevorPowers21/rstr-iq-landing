@@ -1,10 +1,18 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: "class",
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
+        // These switch with light and dark (see index.css). navy and gold are fixed.
+        action: {
+          DEFAULT: "var(--color-action)",
+          hover: "var(--color-action-hover)",
+          text: "var(--color-action-text)",
+          border: "var(--color-action-border)",
+        },
+        link: "var(--color-link)",
+        "gold-hover": "var(--color-gold-hover)",
         navy: {
           DEFAULT: "#070e1f",
           light: "#0d1b3e",

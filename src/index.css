@@ -2,8 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Light mode (only mode) ───────────────────────────────────────────── */
+/* ─── Light and dark ──────────────────────────────────────────────────────
+   Dark follows the visitor's system setting. Declaring color-scheme also stops
+   browsers from forcing their own dark colors onto the page. */
 :root {
+  color-scheme: light dark;
   --color-bg:           #f4f5f7;
   --color-bg-card:      #ffffff;
   --color-bg-elevated:  #ebedf0;
@@ -19,6 +22,44 @@
   --shadow-card:        0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04);
   --color-gold:         #A08820;
   --color-gold-cta:     #D4AF37;
+  --color-gold-hover:   #A08820;
+  --color-hero-glow:    rgba(160,136,32,0.06);
+  --color-gold-tint:    rgba(160,136,32,0.1);
+  --gold-gradient:      linear-gradient(135deg, #C49A20 0%, #8A6E10 100%);
+  /* Buttons: navy on light, white on dark */
+  --color-action:       #070e1f;
+  --color-action-hover: #0d1b3e;
+  --color-action-text:  #ffffff;
+  --color-action-border: rgba(7,14,31,0.2);
+  --color-link:         #070e1f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg:           #070e1f;
+    --color-bg-card:      #0d1b3e;
+    --color-bg-elevated:  #13244d;
+    --color-bg-mid:       #0a1530;
+    --color-nav-bg:       rgba(7,14,31,0.92);
+    --color-text:         #f4f5f7;
+    --color-text-sub:     #cbd2df;
+    --color-text-muted:   #9aa6b8;
+    --color-border:       rgba(212,175,55,0.22);
+    --color-section-div:  rgba(255,255,255,0.09);
+    --color-input-bg:     #070e1f;
+    --color-input-border: #3a4866;
+    --shadow-card:        0 1px 3px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.2);
+    --color-gold:         #D4AF37;
+    --color-gold-hover:   #E8C84A;
+    --color-hero-glow:    rgba(58,95,190,0.16);
+    --color-gold-tint:    rgba(212,175,55,0.12);
+    --gold-gradient:      linear-gradient(135deg, #E8C84A 0%, #D4AF37 100%);
+    --color-action:       #ffffff;
+    --color-action-hover: #e4e6ea;
+    --color-action-text:  #0d1b3e;
+    --color-action-border: rgba(255,255,255,0.3);
+    --color-link:         #f4f5f7;
+  }
 }
 
 /* ─── Base ────────────────────────────────────────────────────────────── */
@@ -41,7 +82,7 @@
 /* ─── Utilities ───────────────────────────────────────────────────────── */
 @layer utilities {
   .gold-gradient {
-    background: linear-gradient(135deg, #C49A20 0%, #8A6E10 100%);
+    background: var(--gold-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
