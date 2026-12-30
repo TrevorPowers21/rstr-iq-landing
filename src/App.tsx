@@ -16,6 +16,8 @@ import {
   Users,
   ClipboardList,
   Target,
+  Menu,
+  X,
 } from "lucide-react";
 
 
@@ -249,23 +251,41 @@ function Workflows() {
   );
 }
 
+// Tall enough to tap on a phone; back to normal line height from 640px up.
+export const TAP = "inline-flex items-center min-h-[44px] sm:min-h-0";
+
 // Section links are written "/#id" so they work from every page, not only home.
+const MENU_LINKS = [
+  { href: "/#platform", label: "Platform" },
+  { href: "/#how-it-works", label: "How It Works" },
+  { href: "/performance-monitoring", label: "Performance Monitoring" },
+  { href: "/#contact", label: "Contact" },
+];
+
 export function Nav({ cta = { href: "/#contact", label: "Request a Demo" } }: { cta?: { href: string; label: string } }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <nav
       className="fixed top-0 left-0 right-0 z-50 backdrop-blur border-b transition-colors duration-200"
       style={{ background: "var(--color-nav-bg)", borderColor: "var(--color-section-div)" }}
     >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="/#" className="shrink-0" aria-label="RSTR IQ home">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
+        <a href="/#" className="shrink-0 py-1 -my-1 sm:py-0 sm:my-0" aria-label="RSTR IQ home">
           <picture>
             <source media="(min-width: 1024px) and (prefers-color-scheme: dark)" srcSet="/logo/front-office-dark.svg" />
             <source media="(min-width: 1024px)" srcSet="/logo/front-office-light.svg" />
             <source media="(prefers-color-scheme: dark)" srcSet="/logo/wordmark-dark.svg" />
-            <img src="/logo/wordmark-light.svg" alt="RSTR IQ, The Front Office for College Athletics" className="h-10 lg:h-12 w-auto" />
+            <img src="/logo/wordmark-light.svg" alt="RSTR IQ, The Front Office for College Athletics" className="h-9 sm:h-10 lg:h-12 w-auto" />
           </picture>
         </a>
-        <div className="flex items-center gap-3 sm:gap-5">
+        <div className="flex items-center gap-1 sm:gap-5">
           <a
             href="/performance-monitoring"
             className="hidden sm:block text-sm hover:text-gold-hover transition-colors duration-200"
@@ -284,12 +304,37 @@ export function Nav({ cta = { href: "/#contact", label: "Request a Demo" } }: { 
           </a>
           <a
             href={cta.href}
-            className="text-sm font-medium bg-action text-action-text px-4 py-2 rounded hover:bg-action-hover transition-colors duration-200 whitespace-nowrap"
+            className="hidden min-[360px]:inline-flex items-center min-h-[44px] sm:min-h-[36px] text-sm font-medium bg-action text-action-text px-3 sm:px-4 rounded hover:bg-action-hover transition-colors duration-200 whitespace-nowrap"
           >
             {cta.label}
           </a>
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="phone-menu"
+            onClick={() => setOpen((o) => !o)}
+            className="sm:hidden -mr-2 w-11 h-11 inline-flex items-center justify-center text-link"
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
       </div>
+      {open && (
+        <div id="phone-menu" className="sm:hidden border-t px-4 pt-2 pb-4 theme-bg" style={{ borderColor: "var(--color-section-div)" }}>
+          {MENU_LINKS.map((l) => (
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="flex items-center min-h-[48px] text-base font-medium text-link">
+              {l.label}
+            </a>
+          ))}
+          <a href={APP_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="flex items-center gap-1.5 min-h-[48px] text-base font-medium text-link">
+            Access the App <ExternalLink size={15} className="opacity-70" />
+          </a>
+          <a href={cta.href} onClick={() => setOpen(false)} className="min-[360px]:hidden mt-2 flex items-center justify-center min-h-[48px] text-base font-medium bg-action text-action-text rounded">
+            {cta.label}
+          </a>
+        </div>
+      )}
     </nav>
   );
 }
@@ -325,12 +370,12 @@ function Hero() {
           <span className="gold-gradient">Built for College Athletics</span>
         </h1>
 
-        <div className="flex items-center justify-center gap-3 sm:gap-6 mb-6">
-          <span className="h-px w-6 sm:w-20" style={{ background: "var(--color-text)" }} />
+        <div className="flex items-center justify-center gap-2 min-[360px]:gap-3 sm:gap-6 mb-6">
+          <span className="h-px w-3 min-[360px]:w-6 sm:w-20" style={{ background: "var(--color-text)" }} />
           <p className="font-heading text-base sm:text-2xl font-semibold uppercase tracking-[0.18em] sm:tracking-[0.3em] whitespace-nowrap" style={{ color: "var(--color-text)" }}>
             Identify. Develop. Win.
           </p>
-          <span className="h-px w-6 sm:w-20" style={{ background: "var(--color-text)" }} />
+          <span className="h-px w-3 min-[360px]:w-6 sm:w-20" style={{ background: "var(--color-text)" }} />
         </div>
 
         <p className="text-xl sm:text-2xl max-w-3xl mx-auto mb-14 leading-relaxed text-balance" style={{ color: "var(--color-text-sub)" }}>
@@ -343,7 +388,7 @@ function Hero() {
           <p className="text-sm font-medium tracking-wider uppercase mb-8" style={{ color: "var(--color-text-muted)" }}>
             Proud to be represented in
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-8 sm:gap-x-16">
+          <div className="mx-auto max-w-[460px] lg:max-w-none flex flex-wrap items-center justify-center gap-x-8 min-[390px]:gap-x-12 gap-y-8 sm:gap-x-16">
             {CONFERENCES.map((c) => (
               <picture key={c.name}>
                 {c.darkLogo && <source media="(prefers-color-scheme: dark)" srcSet={c.darkLogo} />}
@@ -465,7 +510,7 @@ function WhatYouGet() {
             </p>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 text-link font-heading font-semibold text-lg tracking-wide hover:gap-3 hover:text-gold-hover transition-all duration-200"
+              className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-0 text-link font-heading font-semibold text-lg tracking-wide hover:gap-3 hover:text-gold-hover transition-all duration-200"
             >
               Get access for your program <ChevronRight size={18} />
             </a>
@@ -562,10 +607,10 @@ function ContactSection() {
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm mb-2 tracking-wide uppercase" style={{ color: "var(--color-text-muted)" }}>
+                      <label htmlFor="demo-name" className="block text-sm mb-2 tracking-wide uppercase" style={{ color: "var(--color-text-muted)" }}>
                         Name
                       </label>
-                      <input
+                      <input id="demo-name"
                         type="text"
                         required
                         placeholder="Your name"
@@ -575,10 +620,10 @@ function ContactSection() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm mb-2 tracking-wide uppercase" style={{ color: "var(--color-text-muted)" }}>
+                      <label htmlFor="demo-email" className="block text-sm mb-2 tracking-wide uppercase" style={{ color: "var(--color-text-muted)" }}>
                         Email
                       </label>
-                      <input
+                      <input id="demo-email"
                         type="email"
                         required
                         placeholder="coach@university.edu"
@@ -590,10 +635,10 @@ function ContactSection() {
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm mb-2 tracking-wide uppercase" style={{ color: "var(--color-text-muted)" }}>
+                      <label htmlFor="demo-program" className="block text-sm mb-2 tracking-wide uppercase" style={{ color: "var(--color-text-muted)" }}>
                         Program
                       </label>
-                      <input
+                      <input id="demo-program"
                         type="text"
                         required
                         placeholder="University of ..."
@@ -603,10 +648,10 @@ function ContactSection() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm mb-2 tracking-wide uppercase" style={{ color: "var(--color-text-muted)" }}>
+                      <label htmlFor="demo-role" className="block text-sm mb-2 tracking-wide uppercase" style={{ color: "var(--color-text-muted)" }}>
                         Role
                       </label>
-                      <select
+                      <select id="demo-role"
                         value={form.role}
                         onChange={(e) => setForm({ ...form, role: e.target.value })}
                         className={`${inputClass} cursor-pointer`} style={inputStyle}
@@ -621,13 +666,13 @@ function ContactSection() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm mb-1 tracking-wide uppercase" style={{ color: "var(--color-text-muted)" }}>
+                    <p id="demo-interests" className="block text-sm mb-1 tracking-wide uppercase" style={{ color: "var(--color-text-muted)" }}>
                       What are you interested in?
-                    </label>
+                    </p>
                     <p className="text-sm mb-3" style={{ color: "var(--color-text-muted)" }}>
                       Select all that apply.
                     </p>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    <div role="group" aria-labelledby="demo-interests" className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                       {WORKFLOW_GROUPS.flatMap((g) => g.items).map((item) => {
                         const selected = form.interests.includes(item.title);
                         return (
@@ -649,10 +694,10 @@ function ContactSection() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm mb-2 tracking-wide uppercase" style={{ color: "var(--color-text-muted)" }}>
+                    <label htmlFor="demo-notes" className="block text-sm mb-2 tracking-wide uppercase" style={{ color: "var(--color-text-muted)" }}>
                       Notes <span className="normal-case tracking-normal">(optional)</span>
                     </label>
-                    <textarea
+                    <textarea id="demo-notes"
                       rows={3}
                       placeholder="Anything else we should know about your program?"
                       value={form.notes}
@@ -699,7 +744,7 @@ function ContactSection() {
                       <div className="font-semibold text-base" style={{ color: "var(--color-text)" }}>{c.name}</div>
                       <a
                         href={`mailto:${c.email}`}
-                        className="text-base text-link hover:text-gold-hover transition-colors duration-200 flex items-center gap-1.5 mt-0.5"
+                        className="text-base text-link hover:text-gold-hover transition-colors duration-200 flex items-center gap-1.5 min-h-[44px] sm:min-h-0 sm:mt-0.5"
                       >
                         <Mail size={13} />
                         {c.email}
@@ -736,7 +781,7 @@ function ContactSection() {
                 href={APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-link hover:text-gold-hover transition-colors duration-200 inline-flex items-center gap-1 underline underline-offset-2"
+                className={`${TAP} text-link hover:text-gold-hover transition-colors duration-200 gap-1 underline underline-offset-2`}
               >
                 Log into RSTR IQ <ExternalLink size={11} />
               </a>
@@ -749,27 +794,27 @@ function ContactSection() {
 }
 
 export function Footer() {
-  const link = "text-white/70 hover:text-gold transition-colors duration-200";
+  const link = TAP + " text-white/70 hover:text-gold transition-colors duration-200";
   return (
     <footer className="bg-navy border-t border-gold/20">
       <div className="max-w-7xl mx-auto px-6 py-8">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <img src="/logo/front-office-dark.svg" alt="RSTR IQ, The Front Office for College Athletics" className="h-auto w-full max-w-[320px]" />
-          <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium tracking-wide">
+          <nav className="flex flex-wrap gap-x-8 sm:gap-y-3 text-sm font-medium tracking-wide">
             <a href="/#platform" className={link}>Platform</a>
             <a href="/#how-it-works" className={link}>How It Works</a>
             <a href="/performance-monitoring" className={link}>Performance Monitoring</a>
             <a href="/#contact" className={link}>Contact</a>
-            <a href={APP_URL} target="_blank" rel="noopener noreferrer" className={`${link} inline-flex items-center gap-1`}>
+            <a href={APP_URL} target="_blank" rel="noopener noreferrer" className={`${link} gap-1`}>
               Access the App <ExternalLink size={12} />
             </a>
           </nav>
         </div>
         <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-white/50">
           <p>© {new Date().getFullYear()} RSTR IQ. All rights reserved.</p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <div className="flex flex-wrap gap-x-6 sm:gap-y-2">
             {[CONTACT.peyton, CONTACT.trevor].map((c) => (
-              <a key={c.email} href={`mailto:${c.email}`} className="hover:text-gold transition-colors duration-200">
+              <a key={c.email} href={`mailto:${c.email}`} className={`${TAP} hover:text-gold transition-colors duration-200`}>
                 {c.email}
               </a>
             ))}
